@@ -3,9 +3,10 @@ import { redirect } from 'next/navigation';
 import { query } from '@/lib/db';
 import Operations from './review';
 import { Suspense } from 'react';
+import { OperationsSkeleton } from '../loading-screens';
 export const instant = false;
 export default function OperationsPage() {
-  return <Suspense fallback={<main className="shell"><p>Loading operations…</p></main>}><OperationsContent /></Suspense>;
+  return <Suspense fallback={<OperationsSkeleton />}><OperationsContent /></Suspense>;
 }
 
 async function OperationsContent() {
@@ -23,6 +24,5 @@ async function OperationsContent() {
     payload->>'transfer_id' AS transfer_id,payload->'failure_reason'->>'ach_return_code' AS return_code
     FROM webhook_events WHERE provider='plaid_transfer' ORDER BY external_event_id::bigint DESC LIMIT 100`)).rows;
   const cursor = (await query<{ after_id: string }>('SELECT after_id FROM plaid_transfer_sync_state WHERE singleton=true')).rows[0];
-  const discrepancies = (await query("SELECT account_id,transaction_id,external_id,type,status,created_at FROM discrepancies WHERE provider='plaid' ORDER BY created_at DESC LIMIT 100")).rows;
-  return <Operations accounts={accounts} transactions={transactions} entries={entries} holds={holds} events={events} payments={payments} plaidEvents={plaidEvents} cursor={cursor?.after_id ?? '0'} discrepancies={discrepancies} />;
+  return <Operations accounts={accounts} transactions={transactions} entries={entries} holds={holds} events={events} payments={payments} plaidEvents={plaidEvents} cursor={cursor?.after_id ?? '0'} />;
 }

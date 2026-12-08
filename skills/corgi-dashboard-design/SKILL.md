@@ -1,19 +1,26 @@
 ---
 name: corgi-dashboard-design
-description: Apply the Corgi banking dashboard visual reference to this project's owner-facing UI while keeping live banking data and workflows intact.
+description: Apply the Corgi Banking orange theme and dashboard layout reference to this project's owner-facing UI while keeping live banking data and workflows intact.
 ---
 
 # Corgi dashboard design
 
-Use [the dashboard reference](assets/dashboard-reference.png) when creating or revising owner-facing banking screens in this repository. The reference establishes visual direction, not banking data or product requirements.
+Use [the dashboard reference](assets/dashboard-reference.png) when creating or revising owner-facing banking screens in this repository. The reference establishes layout, not colors, banking data or product requirements; colors follow the palette below.
 
 ## Design language
 
-- Frame a white dashboard canvas with a soft blush background and a narrow near-black navigation rail.
-- Use generous whitespace, dark charcoal type, fine neutral dividers, and restrained lavender and pink accents.
-- Lead with a personal greeting and a large available balance. Place a violet-to-pink virtual-card illustration and compact account summaries below it.
+The app uses the Corgi brand palette from corgi.insure, presented as the Corgi Banking product. Colors are defined as variables at the top of `src/app/globals.css`; use them instead of new hex values.
+
+- Accent: Corgi orange `--accent` `#ff5c00`, hover `--accent-hover` `#ff7d33`, pressed `--accent-active` `#ff9d66`. Use solid orange for primary buttons, selected states, focus rings, and the active navigation item. For orange text on white, use `--accent-strong` `#cc4a00` so it stays readable.
+- Tints: `--accent-tint` `#ffdecc` for pills and tags, `--accent-wash` `#fff4ed` for selected rows and cards.
+- Neutrals: warm page background `--page` `#f5f2ee`, white canvas, ink `--ink` `#191919`, body text `#4a4a4a`, muted `#7b7b7b`, lines `#e1e1e1`, `#e8e8e8` and `#ededed`, fields `#f9f9f9`.
+- Frame the white dashboard canvas on the warm page background, beside a narrow near-black (`#191919`) navigation rail.
+- Lead with a personal greeting and a large available balance. Place an orange virtual-card illustration and compact account summaries below it.
 - Use a quieter right column for the owner's profile and a small data-backed spending summary.
 - Show recent transactions in a compact list with clear amounts, timestamps, and status. Keep the layout useful on narrow screens by turning the rail into a horizontal navigation row and stacking columns.
+- Operations and reconciliation pages use the same palette as the owner screens.
+- Keep status colors semantic and distinct from the accent: green for completed, amber for pending, crimson for failed or returned.
+- Do not copy Corgi's logo artwork unless the official asset is provided. Use the "Corgi Banking" wordmark text.
 
 ## Banking invariants
 
